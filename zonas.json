@@ -1,0 +1,50 @@
+{
+  "Norte_hacia_interseccion": [
+    323,
+    5,
+    368,
+    80
+  ],
+  "Norte_desde_interseccion": [
+    280,
+    4,
+    316,
+    78
+  ],
+  "Sur_hacia_interseccion": [
+    314,
+    159,
+    459,
+    337
+  ],
+  "Sur_desde_interseccion": [
+    171,
+    153,
+    310,
+    353
+  ],
+  "Este_hacia_interseccion": [
+    364,
+    67,
+    444,
+    109
+  ],
+  "Este_desde_interseccion": [
+    368,
+    111,
+    452,
+    161
+  ],
+  "Oeste_hacia_interseccion": [
+    193,
+    63,
+    280,
+    110
+  ],
+  "Oeste_desde_interseccion": [
+    191,
+    112,
+    280,
+    157
+  ]
+}
