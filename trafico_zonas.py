@@ -8,7 +8,7 @@ from ultralytics import YOLO
 # 1. CONFIGURACIÓN INICIAL
 # ==========================================
 model = YOLO('yolov8n.pt')
-url_camara = "rtsp://admin:Syscom2026@169.254.89.236:554/Streaming/Channels/102"
+url_camara = "rtsp://admin:Syscom2026@169.254.127.91:554/Streaming/Channels/102"
 cap = cv2.VideoCapture(url_camara)
 
 try:

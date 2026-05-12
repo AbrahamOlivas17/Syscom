@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-url_camara = "rtsp://admin:Syscom2026@169.254.89.236:554/Streaming/Channels/102"
+url_camara = "rtsp://admin:Syscom2026@169.254.127.91:554/Streaming/Channels/102"
 cap = cv2.VideoCapture(url_camara)
 TOLERANCIA = 18
 

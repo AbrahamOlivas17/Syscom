@@ -2,13 +2,13 @@ import cv2
 import numpy as np
 import json
 
-url_camara = "rtsp://admin:Syscom2026@169.254.89.236:554/Streaming/Channels/102"
+url_camara = "rtsp://admin:Syscom2026@169.254.127.91:554/Streaming/Channels/102"
 cap = cv2.VideoCapture(url_camara)
 ret, frame_base = cap.read()
 cap.release()
 
 if not ret:
-    print("❌ No se pudo abrir la cámara. Cambia CAMARA = 0 o 2")
+    print(" No se pudo abrir la cámara. Cambia CAMARA = 0 o 2")
     exit()
 
 # Nombres de las zonas que vas a dibujar
@@ -84,13 +84,13 @@ def mouse_callback(event, x, y, flags, param):
         zonas_guardadas[nombre] = (x1, y1, x2, y2)
         zona_actual_idx += 1
         redibujar()
-        print(f"✅ Zona '{nombre}' guardada: ({x1},{y1}) → ({x2},{y2})")
+        print(f" Zona '{nombre}' guardada: ({x1},{y1}) → ({x2},{y2})")
 
 cv2.namedWindow("Calibrador de Zonas")
 cv2.setMouseCallback("Calibrador de Zonas", mouse_callback)
 redibujar()
 
-print("\n🎯 INSTRUCCIONES:")
+print("\n INSTRUCCIONES:")
 print("  • Dibuja cada zona arrastrando el mouse")
 print("  • Sigue el orden que aparece abajo en la ventana")
 print("  • Presiona Z para deshacer la última zona")
@@ -102,7 +102,7 @@ while True:
     key = cv2.waitKey(1) & 0xFF
 
     if key == ord('q'):
-        print("❌ Saliendo sin guardar.")
+        print(" Saliendo sin guardar.")
         break
 
     elif key == ord('z') and zona_actual_idx > 0:
@@ -121,8 +121,8 @@ while True:
             json.dump(zonas_serializables, f, indent=2)
 
         # También imprimir para copiar directo al código
-        print("\n✅ Zonas guardadas en zonas.json")
-        print("\n📋 Copia esto en tu código principal:\n")
+        print("\n Zonas guardadas en zonas.json")
+        print("\n Copia esto en tu código principal:\n")
         print("zonas = {")
         for nombre, coords in zonas_guardadas.items():
             print(f'    "{nombre}": {list(coords)},')

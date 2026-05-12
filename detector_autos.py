@@ -3,7 +3,7 @@ import numpy as np
 import serial
 import time
 
-url_camara = "rtsp://admin:Syscom2026@169.254.89.236:554/Streaming/Channels/102"
+url_camara = "rtsp://admin:Syscom2026@169.254.127.91:554/Streaming/Channels/102"
 cap = cv2.VideoCapture(url_camara)
 
 cap = cv2.VideoCapture(url_camara)
@@ -13,10 +13,10 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 try:
     arduino = serial.Serial('COM3', 9600, timeout=1)
     time.sleep(2)
-    print("✅ Arduino conectado en COM3")
+    print(" Arduino conectado en COM3")
 except Exception as e:
     arduino = None
-    print(f"⚠️  Sin Arduino: {e}")
+    print(f"  Sin Arduino: {e}")
 
 # ==========================================
 # 2. ZONAS
@@ -132,10 +132,10 @@ def dibujar_panel(frame, conteos):
 # 5. LOOP PRINCIPAL
 # ==========================================
 if not cap.isOpened():
-    print("❌ No se pudo abrir la cámara. Cambia CAMARA = 0 o 2")
+    print(" No se pudo abrir la cámara. Cambia CAMARA = 0 o 2")
     exit()
 
-print("✅ Monitor iniciado | Q = salir | M = ver máscara")
+print(" Monitor iniciado | Q = salir | M = ver máscara")
 
 mostrar_mascara = False
 t_anterior      = time.time()
@@ -184,7 +184,7 @@ while True:
     if mostrar_mascara:
         cv2.imshow("Mascara de color", mascara)
 
-    key = cv2.waitKey(1) & 0xFF
+    key = cv2.waitKey(1) and 0xFF
     if key == ord('q'):
         break
     elif key == ord('m'):
@@ -193,7 +193,7 @@ while True:
             cv2.destroyWindow("Mascara de color")
 
 # ── Cierre ──
-print("\n📊 Último conteo:")
+print("\n Último conteo:")
 for nombre in ZONAS_ACTIVAS:
     print(f"  {nombre}: {conteos.get(nombre, 0)} autos")
 
